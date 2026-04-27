@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pica Live - Official Store</title>
+    <style>
+        :root {
+            --play-green: #01875f;
+            --bg: #ffffff;
+            --text-dark: #202124;
+            --text-gray: #5f6368;
+            --border: #e0e0e0;
+            --star-gold: #ffb400;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', 'Segoe UI', Tahoma, sans-serif; }
+        
+        body { 
+            background-color: #f1f3f4; 
+            display: flex; 
+            justify-content: center; 
+            min-height: 100vh;
+        }
+
+        /* Container التجاوب الرئيسي */
+        .app-store-page {
+            width: 100%;
+            max-width: 500px; 
+            background: var(--bg);
+            position: relative;
+            padding-bottom: 80px; 
+        }
+
+        /* Header */
+        header { 
+            padding: 12px 16px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            position: sticky; 
+            top: 0; 
+            background: #fff; 
+            z-index: 100;
+        }
+
+        .back-btn { font-size: 24px; color: var(--text-gray); transform: scaleX(-1); cursor: pointer; }
+
+        /* App Branding */
+        .app-hero { 
+            padding: 16px; 
+            display: flex; 
+            align-items: center;
+            gap: 16px; 
+        }
+        
+        .app-icon-container {
+            width: clamp(70px, 20vw, 88px); 
+            height: clamp(70px, 20vw, 88px);
+            border-radius: clamp(12px, 3vw, 20px);
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+        .app-icon-container img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .app-title-box h1 { font-size: clamp(18px, 5vw, 24px); color: var(--text-dark); margin-bottom: 2px; }
+        .app-title-box p { color: var(--play-green); font-weight: 600; font-size: 14px; }
+
+        /* Stats Bar */
+        .stats-row { 
+            display: flex; 
+            margin: 10px 16px; 
+            padding: 12px 0; 
+            text-align: center; 
+            border-top: 1px solid var(--border); 
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        .stat-col { flex: 1; min-width: 70px; border-right: 1px solid var(--border); }
+        .stat-col:last-child { border-right: none; }
+        .stat-col h4 { font-size: 13px; font-weight: 700; }
+        .stat-col p { font-size: 10px; color: var(--text-gray); }
+
+        /* Action Button */
+        .action-area { padding: 12px 16px; }
+        .install-btn {
+            display: block;
+            width: 100%;
+            background: var(--play-green);
+            color: #fff;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+        .install-btn:active { opacity: 0.8; }
+
+        /* Gallery Section */
+        .gallery-label { padding: 10px 16px; font-weight: 600; color: var(--text-dark); font-size: 15px; }
+        .media-scroll { 
+            padding: 0 16px 20px; 
+            display: flex; 
+            gap: 10px; 
+            overflow-x: auto; 
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; 
+        }
+        .media-scroll::-webkit-scrollbar { display: none; }
+
+        .ss-card { 
+            min-width: 160px; 
+            width: 45%; 
+            height: 280px; 
+            background: #f0f0f0; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            border: 1px solid var(--border);
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        .ss-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Reviews Section */
+        .reviews-section { padding: 16px; border-top: 8px solid #f1f3f4; }
+        .reviews-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .review-card { margin-bottom: 20px; }
+        .user-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 12px; color: #fff; }
+        .stars { color: var(--star-gold); font-size: 10px; }
+        .review-text { font-size: 13px; color: #444; line-height: 1.4; text-align: justify; }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+        }
+        .nav-item { text-align: center; color: var(--text-gray); font-size: 10px; text-decoration: none; flex: 1; }
+        .nav-item span { display: block; font-size: 18px; margin-bottom: 2px; }
+        .nav-item.active { color: var(--play-green); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="app-store-page">
+        <header>
+            <div class="back-btn">➔</div>
+            <div style="font-size: 20px; color: var(--text-gray);">&#128269; &nbsp; &#8942;</div>
+        </header>
+
+        <section class="app-hero">
+            <div class="app-icon-container">
+                <img src="https://i.ibb.co/QGNFtt7/1000191373.png" alt="Pica Live Logo">
+            </div>
+            <div class="app-title-box">
+                <h1>Pica Live</h1>
+                <p>Zoala Digital</p>
+                <div style="font-size: 11px; color: var(--text-gray); margin-top: 2px;">يحتوي على إعلانات • شراء داخل التطبيق</div>
+            </div>
+        </section>
+
+        <section class="stats-row">
+            <div class="stat-col"><h4>4.9 ★</h4><p>32 ألف مراجعة</p></div>
+            <div class="stat-col"><h4>18MB</h4><p>الحجم</p></div>
+            <div class="stat-col"><h4>+10M</h4><p>تنزيل</p></div>
+            <div class="stat-col"><h4>+12</h4><p>مناسب للكل</p></div>
+        </section>
+
+        <div class="action-area">
+            <a href="https://github.com/waawgg/Picalive/releases/download/1.0/pica.live_1.0_sign.apk" class="install-btn">تثبيت</a>
+        </div>
+
+        <h3 class="gallery-label">لقطات الشاشة</h3>
+        <section class="media-scroll">
+            <div class="ss-card"><img src="https://i.ibb.co/Gv9Dy3Mw/1000177818.png" alt="1"></div>
+            <div class="ss-card"><img src="https://i.ibb.co/JwyKwPmy/1000177819.png" alt="2"></div>
+            <div class="ss-card"><img src="https://i.ibb.co/5WkZ7nYp/1000177820.png" alt="3"></div>
+            <div class="ss-card"><img src="https://i.ibb.co/CDyS38k/1000177811.png" alt="4"></div>
+        </section>
+
+        <section class="reviews-section">
+            <div class="reviews-header">
+                <h3 style="font-size: 16px;">التقييمات والمراجعات</h3>
+                <span style="color: var(--play-green); font-size: 13px;">عرض الكل</span>
+            </div>
+            
+            <div class="review-card">
+                <div class="user-meta">
+                    <div class="avatar" style="background: #7e57c2;">A</div>
+                    <span style="font-size: 13px; font-weight: 500;">Ahmed Ali</span>
+                </div>
+                <div class="stars">★★★★★ <span style="color:#888; font-size:10px; margin-right:8px;">2026/03/31</span></div>
+                <p class="review-text">بصراحة التطبيق سريع جداً والخصوصية فيه عالية. عجبني نظام التشفير في الدردشة.</p>
+            </div>
+
+            <div class="review-card">
+                <div class="user-meta">
+                    <div class="avatar" style="background: #ff7043;">S</div>
+                    <span style="font-size: 13px; font-weight: 500;">Samer Reda</span>
+                </div>
+                <div class="stars">★★★★★ <span style="color:#888; font-size:10px; margin-right:8px;">2026/03/29</span></div>
+                <p class="review-text">أفضل برنامج بث مباشر استخدمته، الجودة خرافية وما يقطع أبداً. تجربة مستخدم ممتازة.</p>
+            </div>
+
+            <div style="text-align: center; padding: 10px 0;">
+                <p style="font-size: 11px; color: var(--play-green); font-weight: bold;">Verified by Google Play Protect ✅</p>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active"><span>&#127918;</span>الألعاب</a>
+        <a href="#" class="nav-item"><span>&#128187;</span>التطبيقات</a>
+        <a href="#" class="nav-item"><span>&#128214;</span>الكتب</a>
+        <a href="#" class="nav-item"><span>&#128205;</span>العروض</a>
+    </nav>
+
+</body>
+</html>
